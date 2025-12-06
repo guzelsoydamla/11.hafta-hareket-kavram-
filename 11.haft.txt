@@ -1,0 +1,36 @@
+Hareket( transaction ) kavramı
+
+	Hareket (transaction) veri tabanındaki verilere erişen ve veriler üzerinde çoğunlukla değişiklik yapan bir program kesimidir. 
+
+Hareketin sınırlarını belirle
+
+        Begin transaction ve End transaction devinilen ile belirlendiği varsayılacaktır
+
+Hareketlerin taşıması gereken özellikler sırasıyla 
+1-bölünmezlik(Atomicity) = hareketi oluşturan uygulama açısından bölünmemesidir. ya tümü olcak yad atümü olmiycak.
+2-tutarlılık(consistency) = bir tutarlı durumdan başka tutarlı duruma geçişi sağlar.
+3-ayrılma(isolation) = birden çok hareket aynı anda yapılığında hareketlerin birbirinden bağımsız olarak uygulanmasını sağlar.
+4-kalıcılık(duability) = Hareket tamamlandıktan sonra hareket tarafından yapılan değişikliklerin kalıcılığı sağlanmalı. 
+                         Özellikle arıza durumlarına karşı veriler silinmemeli, yok olmamalı ve güvencesi olmalı.
+
+
+Abort(iptal ettin) = başarısız olduğu zaman kullanılır 
+Çalışır (active)= Başlangıç durumudur. Hareket, işletimi devam ettiği sürece bu durumda kalınır.
+Kısmen işletildi (partially committed) = Hareketin son komutu da uygulandıktan sonraki durum.
+Başarısız oldu (failed) = Hareketin normal uygulanmasının sürdürülemeyeceği anlaşıldığındaki durum
+İşletildi (terminated) = Hareket uygulanması başarıyla sonuçlandıktan sonraki durum.	
+Sonlandı (terminated) = Hareket başarıyla tamamlandıktan, ya da yarım kalan hareketin etkileri geriye alındıktan sonraki durum.
+
+
+Eğer bir hareketin uygulanması tamamlanmadan durdurulursa(başka bir deyişle hareket abort edilirse), 
+bölünmezlik özelliğinin sağlanması için hareketin geri alınması (başka bir deyişle roll back edilmesi) gerekir. 
+
+
+Zincirleme Kurtarma Gerektiren ( cascading rollback) = bir sürü işlem yapmışızdır birbirlerine bağlılardır yani bu durumlarda hata verilince kurtarma yapmaya çalışılmasıdır
+
+
+
+
+ 
+
+  
